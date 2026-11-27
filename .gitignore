@@ -1,0 +1,5 @@
+__pycache__/
+reports/
+.vercel/
+.claude/
+run_daily.bat

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NSE Intraday Watchlist</title>
+<meta name="description" content="Daily NSE intraday stock screener watchlist">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f766e'/><path d='M6 22l6-7 5 4 9-10' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --ink:#111827; --muted:#6b7280; --line:#e5e7eb;
+  --brand:#0f766e; --up:#047857; --up-bg:#ecfdf5; --dn:#b91c1c; --dn-bg:#fef2f2;
+  --warn:#92400e; --warn-bg:#fffbeb; --chip:#f3f4f6; --sel:#f0fdfa;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0b0f14; --card:#131a22; --ink:#e5e7eb; --muted:#9ca3af; --line:#243041;
+  --brand:#2dd4bf; --up:#34d399; --up-bg:#06261c; --dn:#f87171; --dn-bg:#2a1010;
+  --warn:#fbbf24; --warn-bg:#2a2108; --chip:#1c2530; --sel:#0c2724;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+h1{font-size:22px;margin:0;letter-spacing:-.01em}
+h2{font-size:17px;margin:28px 0 10px}
+.sub{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:12px}
+.note{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 14px;font-size:13px;margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tbl{width:100%;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;min-width:820px}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;color:var(--muted);font-weight:600;background:var(--chip)}
+th:nth-child(-n+3),td:nth-child(-n+3){text-align:left}
+tr:last-child td{border-bottom:0}
+tr.sel td{background:var(--sel)}
+.sym{font-weight:600}
+.sym a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted)}
+.badge{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.BUY{color:var(--up);background:var(--up-bg)}
+.SELL,.STOP{color:var(--dn);background:var(--dn-bg)}
+.NEUTRAL{color:var(--muted);background:var(--chip)}
+.up{color:var(--up)} .dn{color:var(--dn)} .muted{color:var(--muted)}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--brand);cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label.f{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:4px}
+input[type=number],select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;width:150px}
+.empty{padding:22px;text-align:center;color:var(--muted)}
+ul.rules{margin:0;padding:14px 14px 14px 32px} ul.rules li{margin:4px 0}
+footer{margin-top:30px;color:var(--muted);font-size:12px}
+@media (max-width:640px){h1{font-size:19px} .stat b{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>NSE Intraday Watchlist</h1>
+      <div class="sub" id="meta">Loading…</div>
+    </div>
+    <div class="row">
+      <label class="f">List date
+        <select id="datePick"></select>
+      </label>
+    </div>
+  </header>
+
+  <div class="stats" id="stats"></div>
+  <div id="notes"></div>
+
+  <h2>Today's top picks</h2>
+  <div class="card tbl"><table id="picks"></table></div>
+  <div class="sub" style="margin-top:6px">Tick a stock to add it to "My trades". Click the name to open the chart.</div>
+
+  <h2>My trades — position size</h2>
+  <div class="row" style="margin-bottom:10px">
+    <label class="f">Capital (₹)<input type="number" id="capital" value="100000" min="0" step="1000"></label>
+    <label class="f">Risk per trade (%)<input type="number" id="risk" value="1" min="0.1" max="5" step="0.1"></label>
+  </div>
+  <div class="card tbl"><table id="mine"></table></div>
+
+  <h2 id="prevTitle">Previous list — what happened</h2>
+  <div class="card tbl"><table id="prev"></table></div>
+
+  <h2>Rules</h2>
+  <div class="card"><ul class="rules">
+    <li>Wait for the first 15-minute candle (9:15–9:30). Enter only when price crosses the <b>Entry</b> level.</li>
+    <li>Place the <b>Stop</b> as soon as you enter. Never move it further away.</li>
+    <li>Book half at <b>T1 (2.5%)</b>, move the stop to entry, trail the rest towards <b>T2 (5%)</b>.</li>
+    <li>Close every position by 3:15 PM. If entry isn't triggered by 11:00, skip the stock.</li>
+    <li>Max 2–3 trades a day. Stop trading for the day after 2 stop-losses.</li>
+  </ul></div>
+
+  <footer>
+    This is an automated screener, not investment advice. Data comes from Yahoo Finance (delayed and unofficial).
+    Check prices in your broker app before you trade. Intraday trading carries a high risk of loss.
+  </footer>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const fmt = (n, d = 2) => n == null ? "–" : Number(n).toLocaleString("en-IN", {minimumFractionDigits: d, maximumFractionDigits: d});
+const pct = (n, d = 1) => n == null ? "–" : (n > 0 ? "+" : "") + fmt(n, d) + "%";
+const store = {
+  get(k, def) { try { const v = localStorage.getItem(k); return v == null ? def : JSON.parse(v); } catch { return def; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const chart = s => `https://www.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(s.replace("&", "_").replace("-", "_"))}`;
+let report = null, latest = null;
+
+async function getJSON(url) {
+  const r = await fetch(url + "?t=" + Date.now());
+  if (!r.ok) throw new Error(url + " " + r.status);
+  return r.json();
+}
+
+async function init() {
+  try {
+    latest = await getJSON("data/latest.json");
+  } catch (e) {
+    $("#meta").textContent = "No data yet. The GitHub Action hasn't run yet.";
+    return;
+  }
+  let dates = [];
+  try { dates = await getJSON("data/history/index.json"); } catch {}
+  if (!dates.includes(latest.data_date)) dates.push(latest.data_date);
+  dates.sort().reverse();
+  $("#datePick").innerHTML = dates.map(d => `<option value="${d}">${d}${d === latest.data_date ? " (latest)" : ""}</option>`).join("");
+  $("#datePick").onchange = async e => {
+    const d = e.target.value;
+    report = d === latest.data_date ? latest : await getJSON(`data/history/${d}.json`);
+    render();
+  };
+  $("#capital").value = store.get("capital", 100000);
+  $("#risk").value = store.get("risk", 1);
+  $("#capital").oninput = $("#risk").oninput = () => {
+    store.set("capital", +$("#capital").value); store.set("risk", +$("#risk").value); renderMine();
+  };
+  report = latest;
+  render();
+}
+
+function selKey() { return "sel:" + report.data_date; }
+function selected() { return new Set(store.get(selKey(), [])); }
+
+function render() {
+  const m = report.market, b = latest.backtest;
+  $("#meta").textContent = `Based on ${report.data_date} close · updated ${report.generated_at} · ${report.universe} stocks scanned`;
+  $("#stats").innerHTML = [
+    ["Nifty 50", fmt(m.nifty_close, 0), pct(m.nifty_chg, 2), m.nifty_chg >= 0 ? "up" : "dn"],
+    ["India VIX", fmt(m.vix, 1), m.vix > 20 ? "High — trade smaller" : m.vix < 13 ? "Low — fewer big moves" : "Normal", m.vix > 20 ? "dn" : "muted"],
+    b && ["5% move hit-rate", b.hit5_rate + "%", `last ${b.days} sessions`, "muted"],
+    b && ["2.5% move hit-rate", b.hit25_rate + "%", `last ${b.days} sessions`, "muted"],
+    b && ["5% movers per day", b.avg_5pct_per_day + " / 10", "average", "muted"],
+  ].filter(Boolean).map(([k, v, s, c]) => `<div class="stat"><span>${k}</span><b>${v}</b><span class="${c}">${s}</span></div>`).join("");
+
+  let notes = "";
+  if (b) notes += `<div class="note">Backtest: in the last ${b.days} sessions, ${b.hit5_rate}% of picks moved 5% from the open and ${b.hit25_rate}% moved 2.5%. Plan for T1 (2.5%) as the realistic target. A big move doesn't mean profit — entry timing and the stop-loss decide the result.</div>`;
+  if (m.vix > 20) notes += `<div class="note">India VIX is above 20. Cut position size in half today.</div>`;
+  $("#notes").innerHTML = notes;
+
+  renderPicks(); renderMine(); renderPrev();
+}
+
+function renderPicks() {
+  const sel = selected();
+  const rows = report.picks.map(p => `
+    <tr class="${sel.has(p.symbol) ? "sel" : ""}">
+      <td><input type="checkbox" data-s="${p.symbol}" ${sel.has(p.symbol) ? "checked" : ""} aria-label="Select ${p.symbol}"></td>
+      <td class="sym">${p.rank}. <a href="${chart(p.symbol)}" target="_blank" rel="noopener">${p.symbol}</a></td>
+      <td><span class="badge ${p.side}">${p.side} ${p.side === "BUY" ? "above" : "below"}</span>${p.bias === "BOTH" ? ' <span class="badge NEUTRAL">no trend</span>' : ""}</td>
+      <td><b>${fmt(p.entry)}</b></td>
+      <td class="dn">${fmt(p.stop)}</td>
+      <td class="up">${fmt(p.target1)}</td>
+      <td class="up">${fmt(p.target2)}</td>
+      <td>${fmt(p.risk_pct, 1)}%</td>
+      <td>${fmt(p.atr_pct, 1)}%</td>
+      <td>${fmt(p.hit5_60d, 0)}%</td>
+      <td>${fmt(p.rvol, 1)}×</td>
+      <td>${fmt(p.rsi, 0)}</td>
+      <td class="${p.chg_pct >= 0 ? "up" : "dn"}">${pct(p.chg_pct)}</td>
+      <td>${fmt(p.turnover_cr, 0)}</td>
+    </tr>`).join("");
+  $("#picks").innerHTML = `<thead><tr><th></th><th>Stock</th><th>Trigger</th><th>Entry</th><th>Stop</th><th>T1 2.5%</th><th>T2 5%</th>
+    <th title="Entry to stop distance">Risk</th><th title="Average daily range">ATR</th><th title="Days with a 5% move from open, last 60 sessions">5% days</th>
+    <th title="Volume vs 20-day average">RVol</th><th>RSI</th><th>Last day</th><th title="Average daily turnover, ₹ crore">Turnover cr</th></tr></thead><tbody>${rows}</tbody>`;
+  document.querySelectorAll("#picks input").forEach(cb => cb.onchange = () => {
+    const s = selected(); cb.checked ? s.add(cb.dataset.s) : s.delete(cb.dataset.s);
+    store.set(selKey(), [...s]); renderPicks(); renderMine();
+  });
+}
+
+function renderMine() {
+  const sel = selected(), cap = +$("#capital").value || 0, risk = +$("#risk").value || 0;
+  const mine = report.picks.filter(p => sel.has(p.symbol));
+  if (!mine.length) { $("#mine").innerHTML = `<tbody><tr><td class="empty">No stock selected. Tick stocks in the table above.</td></tr></tbody>`; return; }
+  const riskAmt = cap * risk / 100;
+  let totRisk = 0, totVal = 0;
+  const rows = mine.map(p => {
+    const perShare = Math.abs(p.entry - p.stop);
+    const qty = perShare > 0 ? Math.floor(riskAmt / perShare) : 0;
+    const val = qty * p.entry;
+    totRisk += qty * perShare; totVal += val;
+    return `<tr><td class="sym">${p.symbol}</td><td><span class="badge ${p.side}">${p.side}</span></td><td>${fmt(p.entry)}</td>
+      <td>${qty.toLocaleString("en-IN")}</td><td>₹${fmt(val, 0)}</td>
+      <td class="dn">−₹${fmt(qty * perShare, 0)}</td>
+      <td class="up">+₹${fmt(qty * Math.abs(p.target1 - p.entry), 0)}</td>
+      <td class="up">+₹${fmt(qty * Math.abs(p.target2 - p.entry), 0)}</td></tr>`;
+  }).join("");
+  $("#mine").innerHTML = `<thead><tr><th>Stock</th><th>Side</th><th>Entry</th><th>Qty</th><th>Position value</th><th>Loss at stop</th><th>Profit at T1</th><th>Profit at T2</th></tr></thead>
+    <tbody>${rows}<tr><td class="sym" colspan="4">Total</td><td><b>₹${fmt(totVal, 0)}</b></td><td class="dn"><b>−₹${fmt(totRisk, 0)}</b></td><td></td><td></td></tr></tbody>`;
+}
+
+function renderPrev() {
+  const pv = report === latest ? latest.previous : null;
+  if (!pv || !pv.picks.length) {
+    $("#prevTitle").textContent = "Previous list — what happened";
+    $("#prev").innerHTML = `<tbody><tr><td class="empty">${report === latest ? "No result yet. It appears from the second day onward." : "Shown only for the latest list."}</td></tr></tbody>`;
+    return;
+  }
+  $("#prevTitle").textContent = `Result: ${pv.list_date} list, traded on ${pv.session_date}`;
+  const cls = s => s.startsWith("TARGET") ? "BUY" : s.startsWith("STOP") || s.startsWith("SL") ? "SELL" : "NEUTRAL";
+  const counts = {};
+  pv.picks.forEach(p => counts[p.status] = (counts[p.status] || 0) + 1);
+  const rows = pv.picks.map(p => `<tr><td class="sym">${p.symbol}</td><td><span class="badge ${p.side}">${p.side}</span></td>
+    <td><span class="badge ${cls(p.status)}">${p.status}</span></td>
+    <td>${fmt(p.entry)}</td><td>${fmt(p.open)}</td><td>${fmt(p.high)}</td><td>${fmt(p.low)}</td><td>${fmt(p.close)}</td>
+    <td class="up">${pct(p.max_up_pct)}</td><td class="dn">${p.max_dn_pct == null ? "–" : "−" + fmt(p.max_dn_pct, 1) + "%"}</td></tr>`).join("");
+  $("#prev").innerHTML = `<thead><tr><th>Stock</th><th>Side</th><th>Result</th><th>Entry</th><th>Open</th><th>High</th><th>Low</th><th>Close</th><th>Max up</th><th>Max down</th></tr></thead><tbody>${rows}</tbody>`
+    + `<tfoot><tr><td colspan="10" style="text-align:left" class="muted">${Object.entries(counts).map(([k, v]) => `${k}: ${v}`).join(" · ")} — checked on the daily candle, so when both SL and target were touched the order is unclear.</td></tr></tfoot>`;
+}
+
+init();
+</script>
+</body>
+</html>
