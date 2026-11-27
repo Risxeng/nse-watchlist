@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: daily-watchlist
+  group: data-commit
   cancel-in-progress: false
 
 jobs:
@@ -39,5 +39,6 @@ jobs:
             echo "No change"
           else
             git commit -m "Watchlist $(date -u +%Y-%m-%d)"
+            git pull --rebase
             git push
           fi

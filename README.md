@@ -11,6 +11,15 @@ Website par:
 - Pichhli list ka result (target / stop / trigger hua ya nahi)
 - Backtest hit-rate aur purani lists (date dropdown)
 
+## Long-term screener (`longterm.html`)
+
+Har Saturday subah 8:00 IST ek doosra Action `fundamentals.py` chalata hai. Ye Nifty Midcap 150 +
+Smallcap 250 (`data/universe_longterm.csv`) ki companies me 7 checks lagata hai — 3 saal ki sales growth
+≥15%, profit growth ≥20%, ROE ≥15%, ROCE ≥15%, debt/equity ≤0.5, promoter holding ≥40%, PEG ≤1.5 —
+aur jo zyada se zyada 1 check fail karti hain unki shortlist banata hai. Ye research ke liye shortlist hai,
+khareedne ki list nahi. Index list update karni ho to NSE se naye CSV download karke
+`data/universe_longterm.csv` badal do.
+
 ## Setup (ek baar)
 
 1. GitHub par ek naya repo banao (jaise `nse-watchlist`) aur ye folder push karo:

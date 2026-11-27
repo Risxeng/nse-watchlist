@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long-term Screener</title>
+<meta name="description" content="Weekly fundamental screener for NSE midcap and smallcap companies">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f766e'/><path d='M6 22l6-7 5 4 9-10' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="style.css">
+<style>
+.dots{letter-spacing:2px;font-size:12px}
+.ok{color:var(--up)} .no{color:var(--dn)} .na{color:var(--muted)}
+td.ok,td.no{font-weight:600}
+td .co{display:block;font-weight:400;font-size:12px;color:var(--muted);max-width:220px;overflow:hidden;text-overflow:ellipsis}
+th.s{cursor:pointer;user-select:none} th.s:hover{color:var(--ink)} th.s.act{color:var(--brand)}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 16px;padding:14px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="./">Intraday</a><a href="longterm.html" class="on">Long-term</a></nav>
+  <header>
+    <div>
+      <h1>Long-term fundamental screener</h1>
+      <div class="sub" id="meta">Loading…</div>
+    </div>
+  </header>
+
+  <div class="note">This is a research shortlist, not a buy list. It shows Midcap 150 and Smallcap 250 companies that pass most of the checks below.
+    Read each company's annual report, business and management before you invest — or ask a SEBI-registered advisor.
+    Yahoo Finance data for Indian companies is sometimes incomplete; verify the numbers on Screener.in (click a company name).</div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="row" style="margin:6px 0 10px">
+    <label class="f">Search<input type="search" id="q" placeholder="Name or symbol"></label>
+    <label class="f">Industry<select id="ind"><option value="">All industries</option></select></label>
+    <label class="f">Checks failed<select id="fail"><option value="1">0–1 allowed</option><option value="0">None</option></select></label>
+  </div>
+
+  <div class="card tbl"><table id="tbl"></table></div>
+
+  <h2>What each check means</h2>
+  <div class="card legend" id="legend"></div>
+  <div class="sub" style="margin-top:6px">✓ pass · ✗ fail · – data missing or not meaningful (debt/equity and ROCE are skipped for banks and NBFCs).
+    PEG = P/E ÷ 3-year profit growth. Promoter holding uses Yahoo's insider-holding figure, which is an approximation; pledged shares aren't checked — look them up before investing.</div>
+
+  <footer>Updated weekly by a GitHub Action. Not investment advice. Past growth doesn't guarantee future returns; small and midcap stocks can fall 50% or more.</footer>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const fmt = (n, d = 1) => n == null ? "–" : Number(n).toLocaleString("en-IN", {minimumFractionDigits: d, maximumFractionDigits: d});
+const COLS = [
+  ["sales_cagr", "Sales 3y", 1, "%"], ["profit_cagr", "Profit 3y", 1, "%"], ["roe", "ROE", 1, "%"], ["roce", "ROCE", 1, "%"],
+  ["de", "D/E", 2, ""], ["promoter", "Promoter", 0, "%"], ["pe", "P/E", 1, ""], ["peg", "PEG", 2, ""],
+  ["mcap_cr", "Mcap ₹cr", 0, ""], ["from_52w_high", "From 52w high", 0, "%"],
+];
+let data = null, sortKey = "rank", sortDir = 1;
+
+async function init() {
+  try {
+    data = await (await fetch("data/longterm.json?t=" + Date.now())).json();
+  } catch {
+    $("#meta").textContent = "No data yet. The weekly GitHub Action hasn't run yet.";
+    return;
+  }
+  const L = data.shortlist;
+  $("#meta").textContent = `Updated ${data.generated_at} · ${data.universe} companies scanned · ${data.with_data} had enough data`;
+  const full = L.filter(r => r.passed === r.applicable).length;
+  $("#stats").innerHTML = [
+    ["Shortlisted", L.length, "fail at most 1 check"],
+    ["Pass every check", full, "among checks with data"],
+    ["Median profit growth", fmt(median(L.map(r => r.profit_cagr)), 0) + "%", "per year, 3 years"],
+    ["Median ROE", fmt(median(L.map(r => r.roe)), 0) + "%", "return on equity"],
+  ].map(([k, v, s]) => `<div class="stat"><span>${k}</span><b>${v}</b><span>${s}</span></div>`).join("");
+  $("#legend").innerHTML = data.criteria.map(c => `<div>• ${c.label}</div>`).join("");
+  [...new Set(L.map(r => r.industry))].sort().forEach(i => $("#ind").insertAdjacentHTML("beforeend", `<option>${i}</option>`));
+  ["q", "ind", "fail"].forEach(id => $("#" + id).oninput = render);
+  render();
+}
+
+function median(a) { a = a.filter(x => x != null).sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 2)] : null; }
+
+function render() {
+  const q = $("#q").value.trim().toLowerCase(), ind = $("#ind").value, maxFail = +$("#fail").value;
+  let L = data.shortlist.filter(r =>
+    (!q || r.symbol.toLowerCase().includes(q) || r.company.toLowerCase().includes(q)) &&
+    (!ind || r.industry === ind) && (r.applicable - r.passed) <= maxFail);
+  L = L.slice().sort((a, b) => {
+    const x = a[sortKey], y = b[sortKey];
+    if (x == null) return 1; if (y == null) return -1;
+    return (x > y ? 1 : x < y ? -1 : 0) * sortDir;
+  });
+  const keys = data.criteria.map(c => c.key);
+  const head = `<thead><tr><th class="s" data-k="rank">#</th><th>Company</th><th>Checks</th>${COLS.map(([k, l]) =>
+    `<th class="s ${sortKey === k ? "act" : ""}" data-k="${k}">${l}${sortKey === k ? (sortDir > 0 ? " ↑" : " ↓") : ""}</th>`).join("")}</tr></thead>`;
+  const body = L.length ? L.map(r => {
+    const dots = keys.map(k => r.checks[k] === true ? '<span class="ok">✓</span>' : r.checks[k] === false ? '<span class="no">✗</span>' : '<span class="na">–</span>').join("");
+    const cells = COLS.map(([k, , d, u]) => {
+      const c = r.checks[k] === true ? "ok" : r.checks[k] === false ? "no" : "";
+      const v = r[k] == null ? "–" : fmt(r[k], d) + u;
+      return `<td class="${c}">${v}</td>`;
+    }).join("");
+    return `<tr><td>${r.rank}</td>
+      <td class="sym"><a href="https://www.screener.in/company/${encodeURIComponent(r.symbol)}/" target="_blank" rel="noopener">${r.symbol}</a>
+        <span class="co" title="${r.company} · ${r.industry} · ${r.index}">${r.company} · ${r.industry}</span></td>
+      <td><span class="dots" title="${r.passed} of ${r.applicable} checks passed">${dots}</span> <span class="muted">${r.passed}/${r.applicable}</span></td>${cells}</tr>`;
+  }).join("") : `<tr><td colspan="${3 + COLS.length}" class="empty">No company matches these filters.</td></tr>`;
+  $("#tbl").innerHTML = head + "<tbody>" + body + "</tbody>";
+  document.querySelectorAll("th.s").forEach(th => th.onclick = () => {
+    const k = th.dataset.k;
+    if (sortKey === k) sortDir *= -1; else { sortKey = k; sortDir = k === "rank" || k === "pe" || k === "peg" || k === "de" ? 1 : -1; }
+    render();
+  });
+}
+
+init();
+</script>
+</body>
+</html>
