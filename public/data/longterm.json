@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-11-27 23:51 IST",
+ "generated_at": "2026-11-28 16:14 IST",
  "universe": 401,
- "with_data": 330,
+ "with_data": 338,
  "criteria": [
   {
    "key": "sales_cagr",
@@ -502,7 +502,7 @@
    "index": "Smallcap 250",
    "mcap_cr": 8369.0,
    "price": 1019.6,
-   "pe": 46.0,
+   "pe": 46.3,
    "pb": 6.4,
    "sales_cagr": 28.4,
    "profit_cagr": 39.3,
@@ -510,7 +510,7 @@
    "roce": 19.4,
    "de": 0.21,
    "promoter": 50.3,
-   "peg": 1.17,
+   "peg": 1.18,
    "rev_growth_q": 4.6,
    "from_52w_high": -34.5,
    "years": 3,
@@ -525,7 +525,7 @@
    },
    "passed": 7,
    "applicable": 7,
-   "score": 49.4,
+   "score": 49.3,
    "rank": 15
   },
   {
@@ -694,6 +694,39 @@
    "rank": 20
   },
   {
+   "symbol": "IGIL",
+   "company": "International Gemological Institute Ltd.",
+   "industry": "Services",
+   "index": "Smallcap 250",
+   "mcap_cr": 18567.7,
+   "price": 429.6,
+   "pe": 28.9,
+   "pb": 10.6,
+   "sales_cagr": 29.6,
+   "profit_cagr": 20.9,
+   "roe": null,
+   "roce": 38.4,
+   "de": 0.09,
+   "promoter": 77.6,
+   "peg": 1.38,
+   "rev_growth_q": 31.0,
+   "from_52w_high": -5.3,
+   "years": 3,
+   "checks": {
+    "sales_cagr": true,
+    "profit_cagr": true,
+    "roe": null,
+    "roce": true,
+    "de": true,
+    "promoter": true,
+    "peg": true
+   },
+   "passed": 6,
+   "applicable": 6,
+   "score": 54.6,
+   "rank": 21
+  },
+  {
    "symbol": "CHOICEIN",
    "company": "Choice International Ltd.",
    "industry": "Financial Services",
@@ -724,7 +757,7 @@
    "passed": 5,
    "applicable": 5,
    "score": 60.6,
-   "rank": 21
+   "rank": 22
   },
   {
    "symbol": "MAHABANK",
@@ -757,7 +790,7 @@
    "passed": 5,
    "applicable": 5,
    "score": 50.5,
-   "rank": 22
+   "rank": 23
   },
   {
    "symbol": "CGCL",
@@ -790,7 +823,7 @@
    "passed": 5,
    "applicable": 5,
    "score": 49.1,
-   "rank": 23
+   "rank": 24
   },
   {
    "symbol": "NUVAMA",
@@ -823,7 +856,7 @@
    "passed": 5,
    "applicable": 5,
    "score": 40.7,
-   "rank": 24
+   "rank": 25
   },
   {
    "symbol": "MOTILALOFS",
@@ -856,7 +889,7 @@
    "passed": 5,
    "applicable": 5,
    "score": 26.1,
-   "rank": 25
+   "rank": 26
   },
   {
    "symbol": "AADHARHFC",
@@ -865,7 +898,7 @@
    "index": "Smallcap 250",
    "mcap_cr": 18547.6,
    "price": 422.6,
-   "pe": 15.9,
+   "pe": 16.0,
    "pb": 2.3,
    "sales_cagr": 21.7,
    "profit_cagr": 26.2,
@@ -873,7 +906,7 @@
    "roce": 12.0,
    "de": 2.49,
    "promoter": 74.5,
-   "peg": 0.6,
+   "peg": 0.61,
    "rev_growth_q": 16.5,
    "from_52w_high": -24.9,
    "years": 3,
@@ -888,8 +921,8 @@
    },
    "passed": 5,
    "applicable": 5,
-   "score": 16.0,
-   "rank": 26
+   "score": 15.9,
+   "rank": 27
   },
   {
    "symbol": "CHOLAHLDNG",
@@ -922,7 +955,7 @@
    "passed": 5,
    "applicable": 5,
    "score": 12.7,
-   "rank": 27
+   "rank": 28
   },
   {
    "symbol": "HBLENGINE",
@@ -955,7 +988,40 @@
    "passed": 6,
    "applicable": 7,
    "score": 92.0,
-   "rank": 28
+   "rank": 29
+  },
+  {
+   "symbol": "JAINREC",
+   "company": "Jain Resource Recycling Ltd.",
+   "industry": "Metals & Mining",
+   "index": "Smallcap 250",
+   "mcap_cr": 9677.9,
+   "price": 280.4,
+   "pe": 27.1,
+   "pb": 5.6,
+   "sales_cagr": 45.4,
+   "profit_cagr": 56.5,
+   "roe": 21.5,
+   "roce": 35.5,
+   "de": 0.65,
+   "promoter": 80.6,
+   "peg": 0.48,
+   "rev_growth_q": 57.9,
+   "from_52w_high": -52.8,
+   "years": 3,
+   "checks": {
+    "sales_cagr": true,
+    "profit_cagr": true,
+    "roe": true,
+    "roce": true,
+    "de": false,
+    "promoter": true,
+    "peg": true
+   },
+   "passed": 6,
+   "applicable": 7,
+   "score": 81.2,
+   "rank": 30
   },
   {
    "symbol": "THANGAMAYL",
@@ -988,7 +1054,7 @@
    "passed": 6,
    "applicable": 7,
    "score": 74.9,
-   "rank": 29
+   "rank": 31
   },
   {
    "symbol": "ZENTEC",
@@ -1021,7 +1087,7 @@
    "passed": 6,
    "applicable": 7,
    "score": 71.4,
-   "rank": 30
+   "rank": 32
   },
   {
    "symbol": "ACUTAAS",
@@ -1054,7 +1120,7 @@
    "passed": 6,
    "applicable": 7,
    "score": 70.8,
-   "rank": 31
+   "rank": 33
   },
   {
    "symbol": "NATIONALUM",
@@ -1087,7 +1153,7 @@
    "passed": 6,
    "applicable": 7,
    "score": 66.3,
-   "rank": 32
+   "rank": 34
   },
   {
    "symbol": "GILLETTE",
@@ -1120,7 +1186,7 @@
    "passed": 6,
    "applicable": 7,
    "score": 61.0,
-   "rank": 33
+   "rank": 35
   },
   {
    "symbol": "SAILIFE",
@@ -1153,7 +1219,7 @@
    "passed": 6,
    "applicable": 7,
    "score": 59.1,
-   "rank": 34
+   "rank": 36
   },
   {
    "symbol": "PRIVISCL",
@@ -1162,7 +1228,7 @@
    "index": "Smallcap 250",
    "mcap_cr": 14320.4,
    "price": 3666.0,
-   "pe": 38.8,
+   "pe": 38.4,
    "pb": 9.1,
    "sales_cagr": 16.6,
    "profit_cagr": 145.2,
@@ -1170,7 +1236,7 @@
    "roce": 25.1,
    "de": 0.62,
    "promoter": 58.8,
-   "peg": 0.27,
+   "peg": 0.26,
    "rev_growth_q": 12.0,
    "from_52w_high": -3.2,
    "years": 3,
@@ -1186,7 +1252,7 @@
    "passed": 6,
    "applicable": 7,
    "score": 58.8,
-   "rank": 35
+   "rank": 37
   },
   {
    "symbol": "KALYANKJIL",
@@ -1219,7 +1285,7 @@
    "passed": 6,
    "applicable": 7,
    "score": 57.9,
-   "rank": 36
+   "rank": 38
   },
   {
    "symbol": "CPPLUS",
@@ -1252,7 +1318,7 @@
    "passed": 6,
    "applicable": 7,
    "score": 56.6,
-   "rank": 37
+   "rank": 39
   },
   {
    "symbol": "NBCC",
@@ -1285,7 +1351,7 @@
    "passed": 6,
    "applicable": 7,
    "score": 56.1,
-   "rank": 38
+   "rank": 40
   },
   {
    "symbol": "CUPID",
@@ -1318,7 +1384,40 @@
    "passed": 6,
    "applicable": 7,
    "score": 51.8,
-   "rank": 39
+   "rank": 41
+  },
+  {
+   "symbol": "IKS",
+   "company": "Inventurus Knowledge Solutions Ltd.",
+   "industry": "Information Technology",
+   "index": "Smallcap 250",
+   "mcap_cr": 26618.1,
+   "price": 1586.7,
+   "pe": 33.6,
+   "pb": 8.0,
+   "sales_cagr": 45.8,
+   "profit_cagr": 33.2,
+   "roe": 28.2,
+   "roce": 29.6,
+   "de": 1.75,
+   "promoter": 71.0,
+   "peg": 1.01,
+   "rev_growth_q": 103.9,
+   "from_52w_high": -19.5,
+   "years": 3,
+   "checks": {
+    "sales_cagr": true,
+    "profit_cagr": true,
+    "roe": true,
+    "roce": true,
+    "de": false,
+    "promoter": true,
+    "peg": true
+   },
+   "passed": 6,
+   "applicable": 7,
+   "score": 49.5,
+   "rank": 42
   },
   {
    "symbol": "RADICO",
@@ -1335,7 +1434,7 @@
    "roce": 24.0,
    "de": 0.11,
    "promoter": 42.9,
-   "peg": 1.95,
+   "peg": 1.96,
    "rev_growth_q": 16.8,
    "from_52w_high": -2.1,
    "years": 3,
@@ -1351,7 +1450,7 @@
    "passed": 6,
    "applicable": 7,
    "score": 49.0,
-   "rank": 40
+   "rank": 43
   },
   {
    "symbol": "ACE",
@@ -1384,7 +1483,7 @@
    "passed": 6,
    "applicable": 7,
    "score": 48.0,
-   "rank": 41
+   "rank": 44
   },
   {
    "symbol": "HSCL",
@@ -1417,7 +1516,7 @@
    "passed": 6,
    "applicable": 7,
    "score": 45.2,
-   "rank": 42
+   "rank": 45
   },
   {
    "symbol": "DOMS",
@@ -1450,7 +1549,7 @@
    "passed": 6,
    "applicable": 7,
    "score": 43.3,
-   "rank": 43
+   "rank": 46
   },
   {
    "symbol": "TRITURBINE",
@@ -1483,7 +1582,7 @@
    "passed": 6,
    "applicable": 7,
    "score": 41.9,
-   "rank": 44
+   "rank": 47
   },
   {
    "symbol": "KPIL",
@@ -1516,7 +1615,7 @@
    "passed": 6,
    "applicable": 7,
    "score": 41.1,
-   "rank": 45
+   "rank": 48
   },
   {
    "symbol": "COCHINSHIP",
@@ -1549,7 +1648,7 @@
    "passed": 6,
    "applicable": 7,
    "score": 39.7,
-   "rank": 46
+   "rank": 49
   },
   {
    "symbol": "ENGINERSIN",
@@ -1558,7 +1657,7 @@
    "index": "Smallcap 250",
    "mcap_cr": 16903.4,
    "price": 300.8,
-   "pe": 18.7,
+   "pe": 18.8,
    "pb": 5.1,
    "sales_cagr": 5.7,
    "profit_cagr": 25.9,
@@ -1566,7 +1665,7 @@
    "roce": 28.1,
    "de": 0.0,
    "promoter": 51.4,
-   "peg": 0.72,
+   "peg": 0.73,
    "rev_growth_q": -10.5,
    "from_52w_high": -7.1,
    "years": 3,
@@ -1582,105 +1681,6 @@
    "passed": 6,
    "applicable": 7,
    "score": 38.5,
-   "rank": 47
-  },
-  {
-   "symbol": "ZENSARTECH",
-   "company": "Zensar Technolgies Ltd.",
-   "industry": "Information Technology",
-   "index": "Smallcap 250",
-   "mcap_cr": 12215.4,
-   "price": 537.8,
-   "pe": 15.7,
-   "pb": 2.5,
-   "sales_cagr": 5.5,
-   "profit_cagr": 33.2,
-   "roe": 17.1,
-   "roce": 20.9,
-   "de": 0.01,
-   "promoter": 50.1,
-   "peg": 0.47,
-   "rev_growth_q": 11.5,
-   "from_52w_high": -29.1,
-   "years": 3,
-   "checks": {
-    "sales_cagr": false,
-    "profit_cagr": true,
-    "roe": true,
-    "roce": true,
-    "de": true,
-    "promoter": true,
-    "peg": true
-   },
-   "passed": 6,
-   "applicable": 7,
-   "score": 37.9,
-   "rank": 48
-  },
-  {
-   "symbol": "NMDC",
-   "company": "NMDC Ltd.",
-   "industry": "Metals & Mining",
-   "index": "Midcap 150",
-   "mcap_cr": 59749.2,
-   "price": 68.0,
-   "pe": 8.0,
-   "pb": 1.6,
-   "sales_cagr": 22.0,
-   "profit_cagr": 10.0,
-   "roe": 21.4,
-   "roce": 28.4,
-   "de": 0.2,
-   "promoter": 60.8,
-   "peg": 0.81,
-   "rev_growth_q": 4.1,
-   "from_52w_high": -30.3,
-   "years": 3,
-   "checks": {
-    "sales_cagr": true,
-    "profit_cagr": false,
-    "roe": true,
-    "roce": true,
-    "de": true,
-    "promoter": true,
-    "peg": true
-   },
-   "passed": 6,
-   "applicable": 7,
-   "score": 36.7,
-   "rank": 49
-  },
-  {
-   "symbol": "KPITTECH",
-   "company": "KPIT Technologies Ltd.",
-   "industry": "Information Technology",
-   "index": "Smallcap 250",
-   "mcap_cr": 14155.8,
-   "price": 520.0,
-   "pe": 26.7,
-   "pb": 3.8,
-   "sales_cagr": 24.3,
-   "profit_cagr": 18.7,
-   "roe": 15.3,
-   "roce": 21.3,
-   "de": 0.21,
-   "promoter": 44.6,
-   "peg": 1.43,
-   "rev_growth_q": 6.5,
-   "from_52w_high": -59.5,
-   "years": 3,
-   "checks": {
-    "sales_cagr": true,
-    "profit_cagr": false,
-    "roe": true,
-    "roce": true,
-    "de": true,
-    "promoter": true,
-    "peg": true
-   },
-   "passed": 6,
-   "applicable": 7,
-   "score": 35.0,
    "rank": 50
   }
  ]
