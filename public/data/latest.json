@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10 23:19 IST",
+ "generated_at": "2026-12-12 00:36 IST",
  "data_date": "2026-12-10",
  "market": {
   "nifty_close": 25719.45,
@@ -26,7 +26,7 @@
    "chg_pct": -0.3,
    "turnover_cr": 488.0,
    "breakout": false,
-   "score": 47.0
+   "score": 48.0
   },
   {
    "rank": 2,
@@ -81,10 +81,10 @@
    "prev_close": 158.74,
    "atr_pct": 2.7,
    "hit5_60d": 5.0,
-   "rvol": 7.4,
+   "rvol": 7.3,
    "rsi": 40.0,
    "chg_pct": -2.2,
-   "turnover_cr": 280.0,
+   "turnover_cr": 279.0,
    "breakout": false,
    "score": 39.0
   },
@@ -141,12 +141,12 @@
    "prev_close": 165.0,
    "atr_pct": 3.5,
    "hit5_60d": 7.0,
-   "rvol": 2.4,
+   "rvol": 2.3,
    "rsi": 50.0,
    "chg_pct": -2.8,
-   "turnover_cr": 307.0,
+   "turnover_cr": 306.0,
    "breakout": false,
-   "score": 37.0
+   "score": 36.0
   },
   {
    "rank": 8,
@@ -184,7 +184,7 @@
    "rvol": 2.6,
    "rsi": 38.0,
    "chg_pct": 2.0,
-   "turnover_cr": 586.0,
+   "turnover_cr": 585.0,
    "breakout": false,
    "score": 35.0
   },
